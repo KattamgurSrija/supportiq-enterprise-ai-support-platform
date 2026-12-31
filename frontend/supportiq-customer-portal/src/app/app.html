@@ -1,0 +1,129 @@
+
+<div class="page-container">
+
+  <!-- CUSTOMER LOGIN SCREEN -->
+  @if (!loggedIn) {
+  <div class="login-card">
+
+    <h1>SupportIQ</h1>
+    <h2>Customer Login</h2>
+    <p>Welcome back! Please sign in to continue.</p>
+
+    <form (ngSubmit)="login()">
+
+      <div class="form-group">
+        <label>Username</label>
+        <input
+          type="text"
+          name="username"
+          [(ngModel)]="username"
+          placeholder="Enter your username"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <input
+          type="password"
+          name="password"
+          [(ngModel)]="password"
+          placeholder="Enter your password"
+          required
+        />
+      </div>
+
+      @if (loginError) {
+      <p class="error-message">{{ loginError }}</p>
+      }
+
+      <button type="submit">Login</button>
+
+    </form>
+
+    <p class="demo-info">
+      Demo login: customer / customer123
+    </p>
+
+  </div>
+  }
+
+  <!-- CUSTOMER TICKET PORTAL -->
+  @if (loggedIn) {
+  <div class="portal-card">
+
+    <header class="portal-header">
+      <div>
+        <h1>SupportIQ</h1>
+        <p>Customer Support Portal</p>
+      </div>
+
+      <button type="button" class="logout-button" (click)="logout()">
+        Logout
+      </button>
+    </header>
+
+    <h2>How can we help you today?</h2>
+    <p>Submit your support request below.</p>
+
+    <form (ngSubmit)="submitTicket()">
+
+      <div class="form-group">
+        <label>Customer Name</label>
+        <input
+          type="text"
+          name="customerName"
+          [(ngModel)]="customerName"
+          placeholder="Enter your name"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label>Email</label>
+        <input
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          placeholder="Enter your email"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label>Describe Your Issue</label>
+        <textarea
+          name="issue"
+          [(ngModel)]="issue"
+          placeholder="Explain your problem"
+          required
+        ></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Priority</label>
+        <select name="priority" [(ngModel)]="priority">
+          <option value="Low">Low</option>
+          <option value="Medium">Medium</option>
+          <option value="High">High</option>
+        </select>
+      </div>
+
+      <button type="submit" [disabled]="loading">
+        {{ loading ? 'Submitting...' : 'Submit Ticket' }}
+      </button>
+
+    </form>
+
+    @if (successMessage) {
+    <p class="success-message">{{ successMessage }}</p>
+    }
+
+    @if (errorMessage) {
+    <p class="error-message">{{ errorMessage }}</p>
+    }
+
+  </div>
+  }
+
+</div>

@@ -1,0 +1,539 @@
+
+/* =================================
+   GLOBAL STYLES
+================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+:host {
+  display: block;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: #263449;
+}
+
+body {
+  margin: 0;
+  background: #f4f7fb;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* =================================
+   LOGIN PAGE
+================================= */
+
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 16px;
+  background: linear-gradient(135deg, #101d3a, #243f70);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 430px;
+  padding: 42px;
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  text-align: center;
+}
+
+.login-card h1 {
+  color: #246bce;
+  font-size: 34px;
+  margin-bottom: 8px;
+  font-weight: 800;
+}
+
+.login-card h2 {
+  color: #1e2c43;
+  margin-bottom: 10px;
+}
+
+.login-card p {
+  color: #718096;
+}
+
+.login-card .form-group {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  margin: 22px 0;
+}
+
+.login-card label {
+  margin-bottom: 9px;
+  font-weight: 600;
+  color: #34445a;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #dce3ed;
+  border-radius: 9px;
+  font-size: 15px;
+  outline: none;
+}
+
+.login-card input:focus {
+  border-color: #3478db;
+  box-shadow: 0 0 0 3px rgba(52, 120, 219, 0.12);
+}
+
+.login-card button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 10px;
+  background: #286dcc;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.login-card button:hover {
+  background: #1956a8;
+  transform: translateY(-1px);
+}
+
+.login-card button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.login-card .demo-info {
+  margin-top: 24px;
+  font-size: 13px;
+}
+
+.login-card .error-message {
+  color: #dc3545;
+}
+
+/* =================================
+   DASHBOARD HEADER
+================================= */
+
+.dashboard {
+  min-height: 100vh;
+  background: #f4f7fb;
+}
+
+.header {
+  min-height: 85px;
+  padding: 18px 5%;
+  background: #142440;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+
+.header p {
+  margin: 5px 0 0;
+  color: #b9c9e1;
+  font-size: 13px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.header-badge {
+  background: rgba(99, 102, 241, 0.2);
+  color: #c9c8ff;
+  border: 1px solid rgba(165, 163, 255, 0.35);
+  border-radius: 20px;
+  padding: 8px 15px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.logout-button {
+  padding: 10px 19px;
+  background: #e34e5d;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.logout-button:hover {
+  background: #c93645;
+}
+
+/* =================================
+   MAIN CONTENT
+================================= */
+
+.main-content {
+  width: 90%;
+  max-width: 1450px;
+  margin: 0 auto;
+  padding: 35px 0 50px;
+}
+
+.welcome {
+  margin-bottom: 30px;
+}
+
+.welcome h2 {
+  color: #1b2c47;
+  font-size: 27px;
+  margin: 0 0 8px;
+}
+
+.welcome p {
+  color: #718096;
+  margin: 0;
+}
+
+/* =================================
+   STATISTICS CARDS
+================================= */
+
+.stats-container {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-bottom: 30px;
+}
+
+.stat-card {
+  background: white;
+  padding: 25px;
+  border-radius: 13px;
+  border: 1px solid #e7edf5;
+  box-shadow: 0 4px 15px rgba(27, 48, 79, 0.04);
+  border-left: 5px solid #3478db;
+  transition: 0.2s;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(27, 48, 79, 0.08);
+}
+
+.stat-card h3 {
+  color: #718096;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 15px;
+}
+
+.stat-number {
+  color: #1b2c47;
+  font-size: 35px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.open-card {
+  border-left-color: #f0a42c;
+}
+
+.resolved-card {
+  border-left-color: #20a477;
+}
+
+/* =================================
+   AI ASSISTANT
+================================= */
+
+.ai-section {
+  background: white;
+  border: 1px solid #e7e4ff;
+  border-radius: 15px;
+  padding: 28px;
+  margin-bottom: 30px;
+  box-shadow: 0 4px 15px rgba(27, 48, 79, 0.04);
+}
+
+.ai-section h2 {
+  color: #4939a8;
+  font-size: 22px;
+  margin-top: 0;
+}
+
+.ai-section > p {
+  color: #718096;
+  margin-bottom: 20px;
+}
+
+.ai-section textarea {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #dce3ed;
+  border-radius: 10px;
+  resize: vertical;
+  outline: none;
+  margin-bottom: 15px;
+  line-height: 1.5;
+}
+
+.ai-section textarea:focus {
+  border-color: #8172df;
+  box-shadow: 0 0 0 3px rgba(129, 114, 223, 0.12);
+}
+
+.ai-section button {
+  padding: 12px 23px;
+  background: #6955d9;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ai-section button:hover {
+  background: #5140b7;
+}
+
+.ai-section button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ai-response {
+  margin-top: 25px;
+  padding: 22px;
+  background: #f7f6ff;
+  border: 1px solid #e5e0ff;
+  border-radius: 12px;
+}
+
+.ai-response h3 {
+  color: #4939a8;
+  margin-top: 15px;
+}
+
+.ai-response p,
+.ai-response li {
+  color: #526078;
+  line-height: 1.7;
+}
+
+.ai-response li {
+  margin-bottom: 8px;
+}
+
+/* =================================
+   TICKETS SECTION
+================================= */
+
+.tickets-section {
+  background: white;
+  border: 1px solid #e7edf5;
+  border-radius: 15px;
+  padding: 28px;
+  box-shadow: 0 4px 15px rgba(27, 48, 79, 0.04);
+  overflow-x: auto;
+}
+
+.tickets-section h2 {
+  color: #1b2c47;
+  font-size: 22px;
+  margin-top: 0;
+}
+
+.ticket-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 22px 0;
+}
+
+.ticket-filters input,
+.ticket-filters select,
+.tickets-section td select {
+  padding: 11px 13px;
+  border: 1px solid #dce3ed;
+  border-radius: 8px;
+  background: white;
+  color: #34445a;
+  outline: none;
+}
+
+.ticket-filters input {
+  flex: 1;
+  min-width: 200px;
+}
+
+.ticket-filters input:focus,
+.ticket-filters select:focus,
+.tickets-section td select:focus {
+  border-color: #3478db;
+}
+
+.tickets-section > p {
+  color: #718096;
+  font-size: 13px;
+}
+
+.tickets-section table {
+  width: 100%;
+  min-width: 700px;
+  border-collapse: collapse;
+  margin-top: 18px;
+}
+
+.tickets-section th {
+  background: #f2f5fa;
+  color: #526078;
+  padding: 15px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tickets-section td {
+  padding: 16px 15px;
+  border-bottom: 1px solid #edf0f5;
+  color: #34445a;
+  font-size: 14px;
+}
+
+.tickets-section tbody tr:hover {
+  background: #f8faff;
+}
+
+.tickets-section td select {
+  max-width: 145px;
+}
+
+/* =================================
+   PRIORITY LABELS
+================================= */
+
+.priority-high,
+.priority-medium,
+.priority-low {
+  display: inline-block;
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.priority-high {
+  color: #c83737;
+  background: #ffeded;
+}
+
+.priority-medium {
+  color: #a56b08;
+  background: #fff4d9;
+}
+
+.priority-low {
+  color: #16835d;
+  background: #e5f8ef;
+}
+
+/* =================================
+   MESSAGES AND FOOTER
+================================= */
+
+.error-message {
+  color: #d93025;
+  background: #fff0f0;
+  padding: 12px;
+  border-radius: 8px;
+  margin: 12px 0;
+}
+
+.footer {
+  text-align: center;
+  padding: 22px;
+  background: #142440;
+  color: #b9c9e1;
+  font-size: 13px;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 800px) {
+  .main-content {
+    width: 94%;
+    padding-top: 25px;
+  }
+
+  .stats-container {
+    grid-template-columns: 1fr;
+  }
+
+  .header {
+    padding: 18px 4%;
+  }
+
+  .welcome h2 {
+    font-size: 22px;
+  }
+
+  .ai-section,
+  .tickets-section {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 500px) {
+  .login-card {
+    padding: 26px;
+  }
+
+  .header {
+    align-items: flex-start;
+  }
+
+  .header h1 {
+    font-size: 22px;
+  }
+
+  .header-actions {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+  }
+
+  .ticket-filters {
+    flex-direction: column;
+  }
+
+  .ticket-filters input,
+  .ticket-filters select {
+    width: 100%;
+  }
+}

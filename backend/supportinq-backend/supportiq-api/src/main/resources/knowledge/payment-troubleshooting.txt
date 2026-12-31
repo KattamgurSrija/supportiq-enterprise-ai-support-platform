@@ -1,0 +1,28 @@
+SUPPORTIQ KNOWLEDGE BASE
+Category: Payment Issues
+
+Problem:
+Customer is experiencing payment failures.
+
+Troubleshooting Steps:
+
+1. Verify Payment Details:
+Check that the payment information entered is correct.
+
+2. Check Payment Method:
+Ensure that the payment method is active and has sufficient funds.
+
+3. Check Internet Connection:
+Ensure the internet connection is stable before retrying the payment.
+
+4. Avoid Duplicate Payments:
+Do not repeatedly submit a payment if the previous transaction is still processing.
+
+5. Contact Payment Provider:
+If the payment continues to fail, recommend contacting the official payment provider.
+
+Security:
+Never ask customers to share card numbers, CVV codes, passwords, or other sensitive payment information.
+
+Resolution:
+If the problem continues, recommend contacting the organization's official support team.

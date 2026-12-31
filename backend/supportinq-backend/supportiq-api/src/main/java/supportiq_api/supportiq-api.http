@@ -1,0 +1,250 @@
+PUT http://localhost:8080/api/tickets/101/status?status=Resolved
+
+###
+
+POST http://localhost:8080/api/tickets
+Content-Type: application/json
+
+{
+  "ticketId": 104,
+  "customerName": "David",
+  "issue": "Unable to access dashboard",
+  "priority": "High",
+  "status": "Open"
+}
+
+###
+
+POST http://localhost:8080/api/tickets
+Content-Type: application/json
+
+{
+  "ticketId": 101,
+  "customerName": "John",
+  "issue": "Password reset",
+  "priority": "Medium",
+  "status": "Open"
+}
+
+###
+
+POST http://localhost:8080/api/tickets
+Content-Type: application/json
+
+{
+  "ticketId": 105,
+  "customerName": "Emma",
+  "issue": "Unable to download reports",
+  "priority": "Medium",
+  "status": "Open"
+}
+
+###
+
+DELETE http://localhost:8080/api/tickets/101
+
+
+### Test 1 - Get all tickets
+GET http://localhost:8080/api/tickets
+
+### Test 2 - Get ticket by ID
+GET http://localhost:8080/api/tickets/101
+
+### Test 3 - Get tickets by status
+GET http://localhost:8080/api/tickets/status?status=Open
+
+### Test 4 - Create a new ticket
+POST http://localhost:8080/api/tickets
+Content-Type: application/json
+
+{
+  "ticketId": 104,
+  "customerName": "David",
+  "issue": "Dashboard not working",
+  "priority": "High",
+  "status": "Open"
+}
+
+### Test 5 - Update ticket status
+PUT http://localhost:8080/api/tickets/101/status?status=Resolved
+
+### Test 6 - Delete ticket
+DELETE http://localhost:8080/api/tickets/102
+
+### Create ticket using DTO
+POST http://localhost:8080/api/tickets
+Content-Type: application/json
+
+{
+  "customerName": "David",
+  "issue": "Unable to access dashboard",
+  "priority": "High"
+}
+
+
+### Get all tickets
+GET http://localhost:8080/api/tickets
+
+### Test valid ticket
+POST http://localhost:8080/api/tickets
+Content-Type: application/json
+
+{
+  "customerName": "Emma",
+  "issue": "Unable to download reports",
+  "priority": "High"
+}
+
+### Test valid ticket
+POST http://localhost:8080/api/tickets
+Content-Type: application/json
+
+{
+  "customerName": "Emma",
+  "issue": "Unable to download reports",
+  "priority": "High"
+}
+
+### Test invalid ticket
+POST http://localhost:8080/api/tickets
+Content-Type: application/json
+
+{
+  "customerName": "",
+  "issue": "",
+  "priority": "Very High"
+}
+
+### Day 19 - Test Global Exception Handler
+POST http://localhost:8080/api/tickets
+Content-Type: application/json
+
+{
+  "customerName": "",
+  "issue": "",
+  "priority": "Very High"
+}
+
+### DAY 26 - TEST 1
+### Get all tickets stored in the PostgreSQL database
+
+GET http://localhost:8080/api/tickets
+Accept: application/json
+
+### DAY 26 - TEST 2
+### Create a new ticket and save it in PostgreSQL
+
+POST http://localhost:8080/api/tickets
+Content-Type: application/json
+Accept: application/json
+
+{
+  "customerName": "Srija",
+  "issue": "Unable to access dashboard",
+  "priority": "High"
+}
+### DAY 26 - TEST 3
+### Verify tickets remain saved after restarting Spring Boot
+
+GET http://localhost:8080/api/tickets
+Accept: application/json
+
+### DAY 26 - TEST 4
+### Create a ticket and check database INSERT
+
+POST http://localhost:8080/api/tickets
+Content-Type: application/json
+Accept: application/json
+
+{
+  "customerName": "TestCustomer",
+  "issue": "Testing PostgreSQL persistence",
+  "priority": "Medium"
+}
+
+
+### DAY 26 - TEST POST API
+### Create a new ticket and save it in PostgreSQL
+
+# POST means we are sending data to the backend
+POST http://localhost:8080/api/tickets
+
+# Tell Spring Boot that the request body contains JSON
+Content-Type: application/json
+
+# Ticket details sent to the backend
+{
+  "customerName": "PersistenceTest",
+  "issue": "Testing database persistence",
+  "priority": "High"
+}
+
+# Expected response:
+# HTTP 201 Created
+# A newly generated ticket ID
+# Status should be Open
+
+### DAY 26 - TEST 5
+### Create a ticket and verify PostgreSQL persistence
+
+# Send a POST request to create a ticket
+POST http://localhost:8080/api/tickets
+
+# Request body is JSON
+Content-Type: application/json
+Accept: application/json
+
+# Ticket information
+{
+  "customerName": "PersistenceTest",
+  "issue": "Testing database persistence",
+  "priority": "High"
+}
+
+### DAY 26 - TEST 5
+### Create a ticket and verify PostgreSQL persistence
+
+# Send POST request
+POST http://localhost:8080/api/tickets
+Content-Type: application/json
+Accept: application/json
+
+# Ticket information
+{
+  "customerName": "PersistenceTest",
+  "issue": "Testing database persistence",
+  "priority": "High"
+}
+
+### Verify ticket after restart
+GET http://localhost:8080/api/tickets
+Accept: application/json
+
+### Get all tickets
+GET http://localhost:8080/api/tickets
+
+### Create a ticket for an existing customer
+POST http://localhost:8080/api/tickets
+Content-Type: application/json
+
+{
+  "customerName": "Alice",
+  "issue": "Testing customer relationship",
+  "priority": "High"
+}
+
+
+### Test SupportIQ AI
+POST http://localhost:8080/api/ai/suggest
+Content-Type: application/json
+
+{
+  "issue": "I cannot log into my account even after resetting my password. Please suggest 3 troubleshooting steps."
+}
+
+### Get all SupportIQ tickets
+GET http://localhost:8080/api/tickets
+
+
+
+

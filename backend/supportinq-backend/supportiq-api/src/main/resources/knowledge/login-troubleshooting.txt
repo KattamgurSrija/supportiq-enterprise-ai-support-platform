@@ -1,0 +1,25 @@
+SUPPORTIQ KNOWLEDGE BASE
+Category: Login Issues
+
+Problem:
+Customer cannot log in to their account.
+
+Troubleshooting Steps:
+
+1. Verify Username:
+Check that the customer is entering the correct username or registered email address.
+
+2. Check Internet Connection:
+Ensure the internet connection is stable. Try opening another website to verify connectivity.
+
+3. Reset Password:
+If the password is incorrect or forgotten, use the official password reset procedure.
+
+4. Check Browser:
+Clear browser cache and cookies, or try accessing the account using another browser.
+
+5. Account Security:
+Never ask customers to share their passwords or sensitive information.
+
+Resolution:
+If the issue continues after these steps, recommend contacting the organization's official support team.
